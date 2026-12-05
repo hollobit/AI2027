@@ -1,0 +1,5 @@
+{
+ "about": "Supabase project for forecast votes (supabase/votes.sql). url = https://<ref>.supabase.co, anon_key = the public anon/publishable key (safe for browsers; RLS guards writes). Empty = local-only voting.",
+ "url": "",
+ "anon_key": ""
+}
