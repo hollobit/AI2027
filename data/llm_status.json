@@ -1,0 +1,38 @@
+[
+ {
+  "area": "로컬 실행 도구",
+  "fact": "Ollama 월간 사용 개발자 **890만 명**(2026-07, 연초의 2배), 주당 신규 설치 약 100만 건. Fortune 500의 85%가 사용한다는 회사 주장. Claude Code·OpenClaw·Hermes 등 6.5만 개 앱이 Ollama 위에서 동작([TechCrunch](https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m/))"
+ },
+ {
+  "area": "기업 도입",
+  "fact": "오픈웨이트가 기업 AI 토큰의 **34%**(1년 전 23%), 프로덕션 도입 31% → 42%. 프로덕션 사용자의 배포 형태는 자체관리 클라우드 46%, **온프레미스 42%**(ETR, 2026-09). 엔터프라이즈 API 기준으로는 지출 4%·토큰 19%(Menlo)"
+ },
+ {
+  "area": "중국 주도",
+  "fact": "Hugging Face 다운로드 중 중국 개발 모델 41% 대 미국 36.5%. Qwen은 2026년 1–7월 다운로드 약 20억 건, 파생 모델 15만 개로 Meta의 2.6배"
+ },
+ {
+  "area": "성능 격차",
+  "fact": "최고 오픈웨이트(Kimi K3.1 Pro, ECI 161)는 프런티어보다 **약 6개월·ECI 12점** 뒤. 다만 지수에 따라 격차가 벌어지는 지표도 있음(Arena 0.5% → 3.3%)"
+ },
+ {
+  "area": "증류 흔적",
+  "fact": "Epoch AI(12-18)가 모델 131개의 출력 문체를 비교한 결과 미국 3사(OpenAI·Anthropic·Google DeepMind)는 직전 자사 모델과 가장 닮았지만, Kimi K3·GLM-5.3은 네 과제 모두 Claude Fable 5와, MiniMax M3.1 Flash는 GPT-5.6과 가장 닮음. Kimi K3는 Fable 5 한 달 뒤 출시되며 ECI가 Fable 5처럼 추세선 위로 뜀. 미국·유럽 모델이 중국 모델을 닮은 사례도 있음(Mistral Large 4 → Moonshot, Inkling → Kimi, Reflection Beam → DeepSeek). 유사도는 증류를 증명하지 못하고 방향은 출시일로 추정한 것([Epoch AI](https://epoch.ai/publications/evidence-of-distillation), [유사도 탐색기](https://epoch.ai/data/model-similarity?view=graph&tab=over-time)). 다음 단계로 Anthropic은 공개 모델이 LLM 사전학습 연구 자체를 돕지 못하게 막는다고 밝힘(12-18, 5.7절)"
+ },
+ {
+  "area": "미국의 선회",
+  "fact": "Meta는 2026-04 폐쇄형으로 전환했다가 08월 Muse Glimmer(30B, Apache 2.0), 10월 Muse Spark Open(816B)으로 오픈웨이트에 복귀. OpenAI gpt-oss(2025-08), 미국 CAISI의 중국 오픈웨이트 상시 평가"
+ },
+ {
+  "area": "하드웨어",
+  "fact": "개인용 AI 장비가 100–200B급 모델을 돌림(DGX Spark 128GB로 gpt-oss-120b 초당 55토큰, Mac Studio M5 Ultra 최대 512GB). 소형 모델이 6–9개월 전 프런티어를 따라잡음(밀도 법칙). 반면 메모리 가격 급등으로 PC의 RAM 사양 하향 압력(10장)"
+ },
+ {
+  "area": "경제성",
+  "fact": "27B급 모델은 임대 GPU 가동률 6–12%만 넘어도 API보다 쌈. 반대로 대형 MoE는 대부분 API가 쌈(OpenRouter 분석). 자가호스팅 총비용은 운영·여유분 포함 GPU 임대료의 3–5배"
+ },
+ {
+  "area": "한국",
+  "fact": "독파모 2차 모델이 오픈웨이트로 공개(K-EXAONE 2.0은 상업 이용 허용, 한국 모델이 오픈웨이트 AAII 세계 6위). 카카오 Kanana-2 온디바이스 SLM. N2SF로 공공기관의 등급별 외부 AI 사용 허용, 공공기관 경영평가에 AI 도입 반영"
+ }
+]

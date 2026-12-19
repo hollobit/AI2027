@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="ai27-protected" content="1"><meta name="robots" content="noindex"><title>다운로드 · AI 2027 전망 보고서</title><style>
+:root{--bg:#f6f6f2;--fg:#161b2e;--muted:#5d6273;--panel:#fff;--line:#d9dbe3;--accent:#3d40d4;--err:#a3271d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11131b;--fg:#e9eaf2;--muted:#a2a7b8;--panel:#1a1d29;--line:#343a4e;--accent:#a6a9ff;--err:#ff8a7d;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);
+font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.g{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.h{font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.2em;color:var(--muted);margin:0 0 14px}
+h1{font-size:20px;margin:0 0 6px}p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 18px}
+input[type=password]{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+label.r{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:12px 0 16px}
+button{width:100%;font-size:15px;font-weight:600;padding:11px;border:0;border-radius:8px;background:var(--accent);color:var(--panel);cursor:pointer}
+.e{color:var(--err);font-size:13px;min-height:1.4em;margin:10px 0 0}.b{display:block;margin-top:16px;font-size:13px;color:var(--accent)}
+</style></head><body><main class="g" id="g" hidden><p class="h">HOLLOBIT · AI OUTLOOK</p><h1>보고서 내려받기</h1><p>PDF·Word·EPUB·Markdown 파일은 암호를 입력해야 내려받을 수 있습니다.</p><form id="f" autocomplete="off"><input type="password" name="pw" aria-label="암호" placeholder="암호" required><label class="r"><input type="checkbox" name="rm"> 이 기기에서 기억하기</label><button type="submit">열기</button><p class="e" id="e" role="status" aria-live="polite"></p></form><div id="d" hidden><button type="button" data-x="pdf" style="margin-top:8px">PDF 내려받기</button><button type="button" data-x="docx" style="margin-top:8px">Word 내려받기</button><button type="button" data-x="epub" style="margin-top:8px">EPUB 내려받기</button><button type="button" data-x="md" style="margin-top:8px">Markdown 내려받기</button><p class="e" id="e2"></p></div><a class="b" href="https://hollobit.github.io/AI2027/">공개 대시보드로 가기</a></main><script>
+const SALT="FgziE+1bnAAP2tSvsIYobg==",ITER=310000,KS="ai27k";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+async function derive(pw){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+ return crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},m,256);}
+async function decryptWith(raw,payload){const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+ const buf=b64(payload);return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},k,buf.slice(12));}
+function cached(){try{return sessionStorage.getItem(KS)||localStorage.getItem(KS)}catch(e){return null}}
+function store(raw,remember){const v=ub64(raw);try{sessionStorage.setItem(KS,v);if(remember)localStorage.setItem(KS,v)}catch(e){}}
+function forget(){try{sessionStorage.removeItem(KS);localStorage.removeItem(KS)}catch(e){}}
+async function unlock(onKey){const c=cached();if(c){try{await onKey(b64(c).buffer);return}catch(e){forget()}}
+ const f=document.getElementById("f"),err=document.getElementById("e");document.getElementById("g").hidden=false;
+ f.addEventListener("submit",async ev=>{ev.preventDefault();err.textContent="확인 중…";
+  try{const raw=await derive(f.pw.value);await onKey(raw);store(raw,f.rm.checked)}catch(e){err.textContent="암호가 맞지 않습니다."}});
+ f.pw.focus();}
+const MIME={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',epub:'application/epub+zip',md:'text/markdown'};let K=null;async function get(x){const err=document.getElementById('e');err.textContent='내려받는 중…';const r=await fetch('AI_2027_Outlook_Report_ko.'+x+'.enc',{cache:'no-store'});const p=await r.text();const b=new Blob([await decryptWith(K,p.trim())],{type:MIME[x]});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AI_2027_Outlook_Report_ko.'+x;document.body.appendChild(a);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);err.textContent='';}unlock(async raw=>{const r=await fetch('AI_2027_Outlook_Report_ko.md.enc',{cache:'no-store'});await decryptWith(raw,(await r.text()).trim());K=raw;document.getElementById('f').hidden=true;document.getElementById('d').hidden=false;document.getElementById('g').hidden=false;document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>get(b.dataset.x).catch(()=>{document.getElementById('e').textContent='내려받지 못했습니다.'}));const h=location.hash.slice(1);if(MIME[h])get(h).catch(()=>{});});</script></body></html>
