@@ -1,0 +1,4 @@
+{
+  "about": "Shared-key relay for the forecast map's AI analysis (supabase/functions/ai-map, supabase/ai_proxy.sql). url = https://<ref>.supabase.co/functions/v1/ai-map; empty = off. No key or token here: the OpenRouter key is a Supabase secret, the access token is in .ai_proxy_token (git-ignored).",
+  "url": "https://wjpiywycwydaemwfbfzx.supabase.co/functions/v1/ai-map"
+}
